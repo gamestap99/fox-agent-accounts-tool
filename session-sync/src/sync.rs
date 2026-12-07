@@ -205,7 +205,7 @@ pub fn accounts(root: &Path) -> Vec<Account> {
         for o in orgs.flatten().filter(|e| e.path().is_dir()) {
             let mut files: Vec<(u64, PathBuf)> =
                 session_files(&o.path()).into_iter().map(|p| (mtime(&p), p)).collect();
-            files.sort_by(|x, y| y.0.cmp(&x.0));
+            files.sort_by_key(|x| std::cmp::Reverse(x.0));
             let newest = files.first().map(|f| f.0).unwrap_or(0);
             let samples = files
                 .iter()
@@ -228,7 +228,7 @@ pub fn accounts(root: &Path) -> Vec<Account> {
             ));
         }
     }
-    out.sort_by(|x, y| y.0.cmp(&x.0));
+    out.sort_by_key(|x| std::cmp::Reverse(x.0));
     out.into_iter().map(|x| x.1).collect()
 }
 
@@ -929,7 +929,7 @@ pub fn cli_sessions(projects: &Path) -> Vec<CliSession> {
             out.push(CliSession { id: id.to_string(), cwd, title: truncate_title(&title), created_at, last_at });
         }
     }
-    out.sort_by(|a, b| b.last_at.cmp(&a.last_at));
+    out.sort_by_key(|a| std::cmp::Reverse(a.last_at));
     out
 }
 
