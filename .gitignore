@@ -1,0 +1,5 @@
+.DS_Store
+session-sync/target/
+session-sync/Session Sync.app/Contents/MacOS/
+session-sync/Session Sync.app/Contents/_CodeSignature/
+__pycache__/

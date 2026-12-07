@@ -1,0 +1,13 @@
+[package]
+name = "session-sync"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.31"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
