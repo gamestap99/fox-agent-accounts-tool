@@ -712,7 +712,7 @@ def antigravity_restore_apply(archive, root=None, backup_dir=None, check_running
 # ---------- giao diện web ----------
 
 PAGE = """<!doctype html><html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Session Sync</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>fox-accounts-tool</title>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--acc:#0071e3;--warn:#b25000}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f5f5f7;--mut:#98989d;--line:#38383a;--acc:#0a84ff;--warn:#ff9f0a}}
@@ -727,7 +727,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}select{width:
 button:disabled{opacity:.4;cursor:default}.hint{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.5}
 #out{white-space:pre-wrap;font:13px ui-monospace,Menlo,monospace}.warn{color:var(--warn);font-weight:600}
 </style></head><body><main>
-<h1>Session Sync</h1><p class="sub">Chuyển lịch sử phiên tab Code sang account khác.</p>
+<h1>fox-accounts-tool</h1><p class="sub">Chuyển lịch sử phiên tab Code sang account khác.</p>
 <div class="card" id="appwarn" hidden><span class="warn">App Claude đang mở.</span> Thoát hẳn app (⌘Q) trước khi chạy, nếu không app có thể ghi đè lại.</div>
 <div class="card">
 <label>Từ account</label><select id="src"></select><div class="meta" id="srcm"></div>
@@ -864,7 +864,7 @@ def serve():
         port = s.getsockname()[1]
     srv = HTTPServer(("127.0.0.1", port), H)
     url = f"http://127.0.0.1:{port}/"
-    print(f"Session Sync đang chạy ở {url}  (Ctrl+C để tắt)")
+    print(f"fox-accounts-tool đang chạy ở {url}  (Ctrl+C để tắt)")
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()

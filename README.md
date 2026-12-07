@@ -2,7 +2,7 @@
 
 Công cụ đồng bộ phiên Claude giữa nhiều account, sao lưu / khôi phục phiên Antigravity, và lưu profile account Antigravity để theo dõi quota.
 
-- `session-sync/`: app Rust (eframe) bản đầy đủ. Build: `cd session-sync && cargo build --release`.
+- `session-sync/`: app Rust (eframe) bản đầy đủ, binary/app bundle `fox-accounts-tool`. Build: `cd session-sync && cargo build --release`.
 - `claude_session_sync.py`: script Python gọn, giao diện trình duyệt và dòng lệnh. Cách chạy ghi ở đầu file.
 
 ## Theo dõi quota account Antigravity
@@ -27,24 +27,24 @@ cd session-sync
 cargo build --release
 
 # Lưu credential Antigravity/agy hiện tại thành profile
-./target/release/session-sync --accounts-save work
+./target/release/fox-accounts-tool --accounts-save work
 
 # Lưu từ một file credential cụ thể (hữu ích cho test/migration)
-./target/release/session-sync --accounts-save work --credential /path/to/antigravity-oauth-token
+./target/release/fox-accounts-tool --accounts-save work --credential /path/to/antigravity-oauth-token
 
 # Xem các profile
-./target/release/session-sync --accounts-list
+./target/release/fox-accounts-tool --accounts-list
 
 # Làm mới quota rồi hiển thị kết quả
-./target/release/session-sync --accounts-refresh          # tất cả profile
-./target/release/session-sync --accounts-refresh work     # một profile
-./target/release/session-sync --accounts-list --refresh   # refresh tất cả rồi list
+./target/release/fox-accounts-tool --accounts-refresh          # tất cả profile
+./target/release/fox-accounts-tool --accounts-refresh work     # một profile
+./target/release/fox-accounts-tool --accounts-list --refresh   # refresh tất cả rồi list
 
 # Xem lịch sử quota đã ghi
-./target/release/session-sync --accounts-history work
+./target/release/fox-accounts-tool --accounts-history work
 
 # Đường dẫn store
-./target/release/session-sync --accounts-path
+./target/release/fox-accounts-tool --accounts-path
 ```
 
 Các lệnh đọc đều có `--json`; các lệnh có thể nhận `--store <dir>` để dùng store riêng. `--accounts-save` không ghi đè một tên đang thuộc account khác trừ khi cố ý thêm `--force`.

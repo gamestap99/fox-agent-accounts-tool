@@ -1176,6 +1176,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "fox-accounts-tool"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "base64",
+ "chrono",
+ "eframe",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "ureq",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2811,21 +2826,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "session-sync"
-version = "0.1.0"
-dependencies = [
- "aes-gcm",
- "base64",
- "chrono",
- "eframe",
- "hex",
- "serde",
- "serde_json",
- "sha2",
- "ureq",
 ]
 
 [[package]]

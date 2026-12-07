@@ -12,12 +12,12 @@ use sync::{Account, Mode};
 
 fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().collect();
-    // Chế độ kiểm thử không GUI: session-sync --cli <root> <copy|sync> <src> <dst> [--apply]
+    // Chế độ kiểm thử không GUI: fox-accounts-tool --cli <root> <copy|sync> <src> <dst> [--apply]
     if args.get(1).map(String::as_str) == Some("--cli") {
         cli(&args[2..]);
         return Ok(());
     }
-    // Nhập phiên CLI/IDE vào một account: session-sync --import-cli <root> <account> [projects] [--apply]
+    // Nhập phiên CLI/IDE vào một account: fox-accounts-tool --import-cli <root> <account> [projects] [--apply]
     if args.get(1).map(String::as_str) == Some("--import-cli") {
         import_cli(&args[2..]);
         return Ok(());
@@ -47,10 +47,10 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([520.0, 470.0])
             .with_min_inner_size([420.0, 400.0])
-            .with_title("Session Sync"),
+            .with_title("fox-accounts-tool"),
         ..Default::default()
     };
-    eframe::run_native("Session Sync", opts, Box::new(|cc| {
+    eframe::run_native("fox-accounts-tool", opts, Box::new(|cc| {
         setup_fonts(&cc.egui_ctx);
         Ok(Box::new(App::new(sync::default_root())))
     }))
@@ -496,7 +496,7 @@ fn accounts_cli(flag: &str, a: &[String]) {
                         );
                     } else if profiles.is_empty() {
                         println!("Chưa có profile Antigravity nào trong {}.", store.display());
-                        println!("Lưu account hiện tại bằng: session-sync --accounts-save <name>");
+                        println!("Lưu account hiện tại bằng: fox-accounts-tool --accounts-save <name>");
                     } else {
                         for profile in profiles {
                             print_profile_summary(&profile);
@@ -1050,7 +1050,7 @@ impl eframe::App for App {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                ui.heading(egui::RichText::new("Session Sync").size(24.0).strong());
+                ui.heading(egui::RichText::new("fox-accounts-tool").size(24.0).strong());
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let prev = self.tab;
                     ui.add_enabled_ui(self.pending.is_none(), |ui| {
@@ -1327,7 +1327,7 @@ impl App {
         ui.label(
             egui::RichText::new(
                 "Quota được cache trong metadata; mỗi lần làm mới được thêm vào history JSONL để theo dõi xu hướng.\n\
-                 CLI: session-sync --accounts-list --refresh · --accounts-save <name> · --accounts-history <name>.",
+                 CLI: fox-accounts-tool --accounts-list --refresh · --accounts-save <name> · --accounts-history <name>.",
             )
             .small()
             .weak(),
