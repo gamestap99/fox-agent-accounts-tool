@@ -8,12 +8,12 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 
 fn bin() -> &'static str {
-    env!("CARGO_BIN_EXE_session-sync")
+    env!("CARGO_BIN_EXE_fox-accounts-tool")
 }
 
 fn temp_dir(name: &str) -> PathBuf {
     let path = std::env::temp_dir().join(format!(
-        "session-sync-accounts-cli-test-{}-{name}",
+        "fox-accounts-tool-accounts-cli-test-{}-{name}",
         std::process::id()
     ));
     let _ = fs::remove_dir_all(&path);

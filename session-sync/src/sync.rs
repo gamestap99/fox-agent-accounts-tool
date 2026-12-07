@@ -1092,7 +1092,7 @@ mod tests {
 
     impl Fx {
         fn new(name: &str) -> Fx {
-            let base = std::env::temp_dir().join(format!("session-sync-test-{}-{name}", std::process::id()));
+            let base = std::env::temp_dir().join(format!("fox-accounts-tool-test-{}-{name}", std::process::id()));
             let _ = fs::remove_dir_all(&base);
             let root = base.join("claude-code-sessions");
             for id in [A, B] {
@@ -1847,7 +1847,7 @@ mod tests {
     fn claude_listed_matches_only_the_exact_process_name() {
         assert!(claude_listed("COMM\nlaunchd\nClaude\nClaude Helper\n"));
         assert!(claude_listed("  Claude  \n"));
-        assert!(!claude_listed("COMM\nClaude Helper\nClaude Helper (Renderer)\nclaude\nSession Sync\nClaude Code\n"));
+        assert!(!claude_listed("COMM\nClaude Helper\nClaude Helper (Renderer)\nclaude\nfox-accounts-tool\nClaude Code\n"));
         assert!(!claude_listed(""));
     }
 
