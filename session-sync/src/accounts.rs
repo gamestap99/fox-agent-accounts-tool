@@ -573,6 +573,15 @@ pub fn read_live_credential() -> Result<Value, String> {
     read_live_credential_from(&home)
 }
 
+pub fn read_live_identity() -> Option<(String, String)> {
+    let raw = read_live_credential().ok()?;
+    let fingerprint = credential_fingerprint(&raw);
+    if fingerprint.is_empty() {
+        return None;
+    }
+    Some((fingerprint, credential_email(&raw)))
+}
+
 pub fn read_live_credential_from(home: &Path) -> Result<Value, String> {
     let mut problems = Vec::new();
     match read_system_keychain_payload() {
@@ -736,10 +745,7 @@ pub fn list_profiles_with_live_check(
 ) -> Result<Vec<ProfileSummary>, String> {
     let meta = load_store_meta(store)?;
     let live_fingerprint = if check_live {
-        read_live_credential()
-            .ok()
-            .map(|raw| credential_fingerprint(&raw))
-            .filter(|s| !s.is_empty())
+        read_live_identity().map(|(fingerprint, _)| fingerprint)
     } else {
         None
     };
